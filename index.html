@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zubaer Kabir — Data Analyst & Power BI Developer</title>
+<meta name="description" content="Portfolio of Zubaer Kabir: Power BI, SQL, Azure and automation projects. Microsoft Certified Power BI Data Analyst Associate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d12; --bg2:#11141b; --card:#151923; --line:#232a37;
+    --text:#e8ebf1; --muted:#98a2b3; --accent:#f2c94c; --accent2:#5eead4;
+    --radius:14px; --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.15;letter-spacing:-.02em}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;font-size:18px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s,background .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#14110a}
+  .btn-ghost{border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{background:var(--card)}
+
+  /* hero */
+  .hero{padding:110px 0 90px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;opacity:.35;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 65%)}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent2);border:1px solid rgba(94,234,212,.3);background:rgba(94,234,212,.06);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+  .hero h1{font-size:clamp(40px,6vw,68px);margin-bottom:20px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:32px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .statbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .statbox .row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .statbox .row:last-child{border:0}
+  .statbox .k{color:var(--muted);font-size:13.5px}
+  .statbox .v{font-family:"Space Grotesk";font-size:26px;font-weight:700}
+  .statbox .v small{font-size:13px;color:var(--muted);font-weight:500}
+
+  /* sections */
+  section{padding:90px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-family:"JetBrains Mono";font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(30px,4vw,42px)}
+  .sec-head p{color:var(--muted);max-width:460px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .skill h3{font-size:15px;margin-bottom:12px;color:var(--accent2);font-family:"JetBrains Mono";font-weight:500}
+  .skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .skill li{font-size:13px;padding:4px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line)}
+
+  /* filters */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;font-family:inherit}
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:#3a4458}
+  .thumb{aspect-ratio:16/9;background:var(--bg2);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:16px}
+  .thumb .ph .tag{font-family:"JetBrains Mono";font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+  .thumb svg{position:absolute;inset:0;width:100%;height:100%}
+  .card .body{padding:20px;display:flex;flex-direction:column;flex:1}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;margin-bottom:14px;flex:1}
+  .insight{font-size:13px;border-left:2px solid var(--accent);padding:2px 0 2px 10px;margin-bottom:14px;color:var(--text)}
+  .tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tools span{font-family:"JetBrains Mono";font-size:11.5px;color:var(--accent2);background:rgba(94,234,212,.07);padding:3px 8px;border-radius:5px}
+  .card .actions{display:flex;gap:14px;font-size:13.5px;font-weight:600}
+  .card .actions a{color:var(--accent)}
+  .card .actions a:hover{text-decoration:underline}
+  .card.featured{grid-column:span 1}
+  .feat-label{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;background:var(--accent);color:#14110a;padding:4px 9px;border-radius:5px;z-index:2}
+  .hidden{display:none!important}
+
+  /* timeline */
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tl-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .tl-item .when{font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .tl-item h3{font-size:18px;margin-bottom:4px}
+  .tl-item .org{color:var(--accent2);font-size:14px;margin-bottom:10px}
+  .tl-item p{color:var(--muted);font-size:14px}
+
+  /* contact */
+  .contact{text-align:center;padding:110px 0}
+  .contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:16px}
+  .contact p{color:var(--muted);margin:0 auto 32px;max-width:520px}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{transition:none!important}}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .tl{grid-template-columns:1fr}
+    .links{display:none}
+  }
+  @media (max-width:600px){
+    .grid,.skills{grid-template-columns:1fr}
+    .hero{padding:70px 0 60px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Zubaer<span>.</span>Kabir</a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <!-- TODO: put your resume PDF in the same folder and name it resume.pdf -->
+    <a href="resume.pdf" class="btn btn-ghost" target="_blank">Resume ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge"><i></i>Open to Data Analyst & BI roles</div>
+      <h1>I turn messy data into <em>decisions</em> people can act on.</h1>
+      <p class="lead">Data Analyst and Power BI Developer with an MS in Business Analytics. I build dashboards, SQL analyses, cloud pipelines and AI automations for healthcare, HR, retail and finance.</p>
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">View projects →</a>
+        <a href="https://github.com/zubaerkabir" target="_blank" class="btn btn-ghost">GitHub</a>
+        <!-- TODO: replace with your LinkedIn URL -->
+        <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+    <div class="statbox reveal">
+      <div class="row"><span class="k">Microsoft Certified</span><span class="v">PL-300 <small>Power BI</small></span></div>
+      <div class="row"><span class="k">MS Business Analytics · Kent State</span><span class="v">3.94 <small>GPA</small></span></div>
+      <div class="row"><span class="k">Portfolio projects</span><span class="v" id="projCount">—</span></div>
+      <div class="row"><span class="k">Industry experience</span><span class="v">Healthcare <small>& HR</small></span></div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">// Selected work</div>
+        <h2>Projects</h2>
+      </div>
+      <div class="filters" id="filters"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">// Toolkit</div>
+        <h2>Skills</h2>
+      </div>
+      <p>From raw data to a published report: modeling, querying, pipelines and automation.</p>
+    </div>
+    <div class="skills">
+      <div class="skill reveal"><h3>BI & Visualization</h3><ul><li>Power BI</li><li>DAX</li><li>Power Query</li><li>Tableau</li><li>Looker Studio</li><li>Excel</li></ul></div>
+      <div class="skill reveal"><h3>Databases & SQL</h3><ul><li>SQL Server</li><li>T-SQL</li><li>MySQL</li><li>PostgreSQL</li><li>BigQuery</li><li>Snowflake</li></ul></div>
+      <div class="skill reveal"><h3>Cloud & Engineering</h3><ul><li>Azure Data Factory</li><li>Azure SQL</li><li>Blob Storage</li><li>Microsoft Fabric</li></ul></div>
+      <div class="skill reveal"><h3>Code & Automation</h3><ul><li>Python</li><li>R</li><li>n8n</li><li>AI Agents</li><li>Git</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">// Background</div>
+        <h2>Experience & Education</h2>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="when">Mar 2024 — Nov 2024</div>
+        <h3>Data Analyst / Power BI Developer</h3>
+        <div class="org">Data Optimiser</div>
+        <p>Built Power BI apps for healthcare and HR clients, covering data modeling, DAX measures, row-level security and automated refresh.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">Dec 2025</div>
+        <h3>MS in Business Analytics</h3>
+        <div class="org">Kent State University, Ohio · GPA 3.94</div>
+        <p>Coursework in statistics, predictive modeling, database management and data visualization.</p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">Renewed Mar 2026</div>
+        <h3>Microsoft Certified: Power BI Data Analyst Associate</h3>
+        <div class="org">Microsoft</div>
+        <!-- TODO: replace # with your Microsoft Learn credential URL -->
+        <p><a href="#" style="color:var(--accent)">Verify credential ↗</a></p>
+      </div>
+      <div class="tl-item reveal">
+        <div class="when">Dec 2022</div>
+        <h3>BS in Textile Engineering</h3>
+        <div class="org">Daffodil International University, Dhaka · GPA 3.91</div>
+        <p>Lab Assistant, Fall 2022.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">// Let's talk</div>
+    <h2>Have data that needs a story?</h2>
+    <p>I'm looking for Data Analyst and BI Developer roles. The fastest way to reach me is email.</p>
+    <div class="cta">
+      <!-- TODO: replace with your real email -->
+      <a href="mailto:your.email@example.com" class="btn btn-primary">Email me</a>
+      <a href="https://github.com/zubaerkabir" target="_blank" class="btn btn-ghost">GitHub</a>
+      <a href="https://www.linkedin.com/in/YOUR-LINKEDIN" target="_blank" class="btn btn-ghost">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Zubaer Kabir</span>
+    <span class="mono">Built with HTML & CSS · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+/* ==========================================================
+   EDIT YOUR PROJECTS HERE
+   - image: put a screenshot in an "images" folder, e.g. "images/maven.png"
+            (leave "" to show the generated placeholder)
+   - links: any of { live, github, video } — leave out the ones you don't have
+   - featured: true puts it first with a "Featured" label
+   ========================================================== */
+const projects = [
+  {
+    title: "Healthcare Data Analysis — 130 US Hospitals",
+    category: "SQL",
+    featured: true,
+    desc: "Analyzed hospital encounter data from 130 US hospitals in BigQuery to explore length of stay, readmissions and treatment patterns.",
+    insight: "Add your headline finding here (e.g. which factor most affected readmissions).",
+    tools: ["BigQuery", "SQL"],
+    image: "",
+    links: { github: "https://github.com/zubaerkabir" }
+  },
+  {
+    title: "Data Orchestration in Microsoft Azure",
+    category: "Cloud",
+    featured: true,
+    desc: "End-to-end pipeline: CSVs land in Blob Storage, Data Flows join and filter them into Azure SQL Database, and an orchestration pipeline runs a transformation pipeline on success, routes failures to a Fail activity and exports results back to Blob as CSV.",
+    insight: "Validation-triggered pipelines with success/failure branching and timeouts.",
+    tools: ["Azure Data Factory", "Blob Storage", "Azure SQL", "Data Flow"],
+    image: "",
+    links: { github: "https://github.com/zubaerkabir" }
+  },
+  {
+    title: "AI Text-to-SQL Agent + Email-to-Postgres Automation",
+    category: "Automation",
+    featured: true,
+    desc: "Two n8n workflows: one loads CSV attachments from email straight into PostgreSQL; the other is a chat agent that turns plain-English questions into SQL, runs them, and answers, asking follow-ups when a question is unclear.",
+    insight: "Business users get answers from the database without writing SQL.",
+    tools: ["n8n", "PostgreSQL", "AI Agent", "DBeaver"],
+    image: "",
+    links: { github: "https://github.com/zubaerkabir" }
+  },
+  {
+    title: "Kent Natural Food Store",
+    category: "Power BI",
+    desc: "Multi-page Power BI report on six months of product and inventory data, with buyer-level performance analysis.",
+    insight: "Forecast profit margin for price changes from $0.25 to $1.50; perishables were 3.15% of items.",
+    tools: ["Power BI", "DAX", "Power Query"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Maven Market Analysis",
+    category: "Power BI",
+    desc: "Cleaned raw data in Power Query, built a snowflake schema across fact and dimension tables, wrote 20+ DAX measures, and added drill-through from brand to brand detail.",
+    insight: "",
+    tools: ["Power BI", "DAX", "Power Query", "Data Modeling"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Hospital Management Analytics",
+    category: "Power BI",
+    desc: "Hospital operations report covering bed management, patient flow, readmission rates, satisfaction scores, finances and staffing, with role-based access.",
+    insight: "",
+    tools: ["Power BI", "DAX", "RLS"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "HR Analytics",
+    category: "Power BI",
+    desc: "HR report with 9-box grid, attrition, satisfaction, salary distribution, budgets and leave management.",
+    insight: "",
+    tools: ["Power BI", "DAX"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Financial Report",
+    category: "Power BI",
+    desc: "Finance report covering income and expenses, cash flow, budget vs actual, profitability and receivables.",
+    insight: "",
+    tools: ["Power BI", "DAX"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Retail Customer Cohort Analysis",
+    category: "Power BI",
+    desc: "Monthly cohort analysis of online retail customers: retention rate, churned customers and churn rate over time.",
+    insight: "",
+    tools: ["Power BI", "DAX"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Patients Dashboard",
+    category: "Power BI",
+    desc: "Tracks wait time, satisfaction, monthly visits, admin vs non-admin appointments, referrals vs walk-ins, and visits by age group.",
+    insight: "",
+    tools: ["Power BI"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Smoking Health Risk Analysis",
+    category: "Power BI",
+    desc: "Interactive report on clinical and demographic data, with KPI cards, ribbon charts and button slicers to compare risk across groups.",
+    insight: "",
+    tools: ["Power BI", "DAX", "Power Query"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "Google Flood-It! Analysis",
+    category: "Looker Studio",
+    desc: "Two-page dashboard on GA4 data covering user behavior, engagement and website performance, with a customer-detail view.",
+    insight: "",
+    tools: ["Looker Studio", "GA4"],
+    image: "",
+    links: { live: "https://lookerstudio.google.com/reporting/4f509f8b-c6ee-4858-82d1-79787fdd3b3d/page/p_qw2drb9g6c?s=jkXqHNaUrQg" }
+  },
+  {
+    title: "Super Store Sales Dashboard",
+    category: "Excel",
+    desc: "Cleaned four years of sales data with Power Query, summarized with Pivot Tables, and built an interactive dashboard with KPIs, trends and category drill-down.",
+    insight: "",
+    tools: ["Excel", "Power Query", "Pivot Tables"],
+    image: "",
+    links: {}
+  },
+  {
+    title: "SQL Analysis Project",
+    category: "SQL",
+    desc: "Business questions answered with SQL. Add 1–2 lines on the dataset and techniques (joins, CTEs, window functions).",
+    insight: "",
+    tools: ["SQL"],
+    image: "",
+    links: { github: "https://github.com/zubaerkabir/SQL_Project_1" }
+  }
+];
+
+/* ---------- rendering (no need to edit below) ---------- */
+const palette = {
+  "Power BI":["#f2c94c","#b8860b"], "SQL":["#5eead4","#0f766e"], "Cloud":["#60a5fa","#1e3a8a"],
+  "Automation":["#f472b6","#831843"], "Looker Studio":["#a78bfa","#4c1d95"], "Excel":["#4ade80","#14532d"]
+};
+function placeholder(p, i){
+  const [a,b] = palette[p.category] || ["#94a3b8","#334155"];
+  let bars = "";
+  for(let k=0;k<9;k++){
+    const h = 20 + ((i*37 + k*53) % 70);
+    bars += `<rect x="${30+k*36}" y="${190-h*1.6}" width="22" height="${h*1.6}" rx="3" fill="${a}" opacity="${0.25+k*0.07}"/>`;
+  }
+  return `<svg viewBox="0 0 380 214" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}" stop-opacity=".55"/><stop offset="1" stop-color="#11141b"/></linearGradient></defs>
+    <rect width="380" height="214" fill="url(#g${i})"/>${bars}
+    <polyline points="30,150 80,120 130,135 180,90 230,100 280,60 340,70" fill="none" stroke="${a}" stroke-width="2.5"/>
+  </svg>`;
+}
+function linkHTML(l){
+  const out=[];
+  if(l.live) out.push(`<a href="${l.live}" target="_blank">Live report ↗</a>`);
+  if(l.github) out.push(`<a href="${l.github}" target="_blank">GitHub ↗</a>`);
+  if(l.video) out.push(`<a href="${l.video}" target="_blank">Walkthrough ↗</a>`);
+  return out.join("");
+}
+const grid = document.getElementById("grid");
+const sorted = [...projects].sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+grid.innerHTML = sorted.map((p,i)=>`
+  <article class="card reveal" data-cat="${p.category}">
+    <div class="thumb">
+      ${p.featured?'<span class="feat-label">Featured</span>':''}
+      ${p.image?`<img src="${p.image}" alt="${p.title} screenshot" loading="lazy">`:placeholder(p,i)}
+      <div class="ph"><span class="tag">${p.category}</span></div>
+    </div>
+    <div class="body">
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      ${p.insight?`<div class="insight">${p.insight}</div>`:''}
+      <div class="tools">${p.tools.map(t=>`<span>${t}</span>`).join("")}</div>
+      <div class="actions">${linkHTML(p.links||{})}</div>
+    </div>
+  </article>`).join("");
+
+const cats = ["All", ...new Set(projects.map(p=>p.category))];
+const filters = document.getElementById("filters");
+filters.innerHTML = cats.map((c,i)=>`<button class="chip${i===0?' active':''}" data-c="${c}">${c}</button>`).join("");
+filters.addEventListener("click", e=>{
+  if(!e.target.dataset.c) return;
+  filters.querySelectorAll(".chip").forEach(b=>b.classList.toggle("active", b===e.target));
+  const c = e.target.dataset.c;
+  grid.querySelectorAll(".card").forEach(card=>card.classList.toggle("hidden", c!=="All" && card.dataset.cat!==c));
+});
+
+document.getElementById("projCount").textContent = projects.length;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
