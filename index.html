@@ -194,8 +194,8 @@
 </nav>
 
 <header class="hero" id="top">
-  <!-- COVER PHOTO: upload your photo as images/cover.jpg -->
-  <div class="cover"><img src="images/cover.jpg" alt="Zubaer Kabir" onerror="document.getElementById('top').classList.add('nocover')"></div>
+  <!-- COVER PHOTO: upload your photo as cover.jpg -->
+  <div class="cover"><img src="cover.jpg" alt="Zubaer Kabir" onerror="document.getElementById('top').classList.add('nocover')"></div>
   <div class="shade"></div>
   <div class="aurora"><i></i><i></i><i></i></div>
   <div class="glow" id="glow"></div>
@@ -334,8 +334,8 @@ document.querySelectorAll(".js-cred").forEach(a=>a.href=me.credential);
 
 /* ==========================================================
    EDIT YOUR PROJECTS HERE
-   - images: screenshots in your "images" folder, first one is the cover.
-             e.g. images: ["images/maven-1.png", "images/maven-2.png"]
+   - images: screenshot file names in the main folder of your repo, e.g. images: ["kent.png"]
+             (you can list more than one)
              Leave [] to show the generated placeholder.
    - links: any of { live, github, video } — leave out the ones you don't have
             live = Power BI "Publish to web" link, Looker Studio link, Tableau Public, etc.
@@ -378,7 +378,7 @@ const projects = [
     desc: "Multi-page Power BI report on six months of product and inventory data, with buyer-level performance analysis.",
     insight: "Forecast profit margin for price changes from $0.25 to $1.50; perishables were 3.15% of items.",
     tools: ["Power BI", "DAX", "Power Query"],
-    images: ["images/kent.png"],
+    images: ["kent.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiYjQ5YmE2ZDYtNWMxYy00NmI1LTkwNmUtZjU0ZTQ0ODVhNmZjIiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
@@ -387,7 +387,7 @@ const projects = [
     desc: "Cleaned raw data in Power Query, built a snowflake schema across fact and dimension tables, wrote 20+ DAX measures, and added drill-through from brand to brand detail.",
     insight: "",
     tools: ["Power BI", "DAX", "Power Query", "Data Modeling"],
-    images: ["images/maven.png"],
+    images: ["maven.png"],
     links: {}
   },
   {
@@ -396,7 +396,7 @@ const projects = [
     desc: "Hospital operations report covering bed management, patient flow, readmission rates, satisfaction scores, finances and staffing, with role-based access.",
     insight: "",
     tools: ["Power BI", "DAX", "RLS"],
-    images: ["images/healthcare.png"],
+    images: ["healthcare.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiNjIyNGNkNGQtOWQ1OC00YzlmLTlkYmUtMTAxZDNiNGJlZTg0IiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
@@ -405,7 +405,7 @@ const projects = [
     desc: "HR report with 9-box grid, attrition, satisfaction, salary distribution, budgets and leave management.",
     insight: "",
     tools: ["Power BI", "DAX"],
-    images: ["images/hr.png"],
+    images: ["hr.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiN2Q1ODdjOTEtOGNmMS00NTcxLTg5NWQtZGJmNTFiMDY2MmFkIiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
@@ -414,7 +414,7 @@ const projects = [
     desc: "Finance report covering income and expenses, cash flow, budget vs actual, profitability and receivables.",
     insight: "",
     tools: ["Power BI", "DAX"],
-    images: ["images/financial.png"],
+    images: ["financial.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiMTJjM2NmMzUtYTU4Yi00OTkwLTk0NjEtZmY4NDQ4ODRjODk0IiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
@@ -423,7 +423,7 @@ const projects = [
     desc: "Monthly cohort analysis of online retail customers: retention rate, churned customers and churn rate over time.",
     insight: "",
     tools: ["Power BI", "DAX"],
-    images: ["images/retail.png"],
+    images: ["retail.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiNWUxMDQwZjctMTdkNi00NDZlLWE3YzgtYjQxMmRkNTM5OGE0IiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
@@ -432,7 +432,7 @@ const projects = [
     desc: "Tracks wait time, satisfaction, monthly visits, admin vs non-admin appointments, referrals vs walk-ins, and visits by age group.",
     insight: "",
     tools: ["Power BI"],
-    images: ["images/patients.png"],
+    images: ["patients.png"],
     links: {}
   },
   {
@@ -441,7 +441,7 @@ const projects = [
     desc: "Interactive report on clinical and demographic data, with KPI cards, ribbon charts and button slicers to compare risk across groups.",
     insight: "",
     tools: ["Power BI", "DAX", "Power Query"],
-    images: ["images/smoking.png"],
+    images: ["smoking.png"],
     links: { live: "https://app.powerbi.com/view?r=eyJrIjoiMTExMDNlYWEtNDIxMy00YjM0LTlkNWUtNzAwN2JiMDVkODhlIiwidCI6ImFkZTRlZjZkLTQxZjEtNDAwZS1iNTNmLTBiMTU2YTU2NDQ3MiIsImMiOjEwfQ%3D%3D" }
   },
   {
