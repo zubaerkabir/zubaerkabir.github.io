@@ -9,6 +9,19 @@
   /* Light is the default. A saved choice from the toggle wins. */
   try { var t = localStorage.getItem("theme"); if (t === "dark") document.documentElement.setAttribute("data-theme","dark"); } catch(e) {}
 </script>
+<!-- ===== GOOGLE ANALYTICS 4: paste your Measurement ID below ===== -->
+<script>
+  window.GA_ID = "G-61NR0WDQPJ";   // your GA4 Measurement ID
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  if (/^G-[A-Z0-9]{6,}$/.test(GA_ID) && GA_ID !== "G-XXXXXXXXXX") {
+    var ga = document.createElement("script"); ga.async = true;
+    ga.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(ga);
+    gtag("js", new Date());
+    gtag("config", GA_ID);
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -139,6 +152,7 @@
 
   /* timeline */
   .tl{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .tl.single{grid-template-columns:1fr}
   .tl-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border-left:4px solid var(--olive)}
   .tl-item .when{font-family:"JetBrains Mono";font-size:12.5px;color:var(--muted);margin-bottom:6px}
   .tl-item h3{font-size:18px;margin-bottom:4px}
@@ -264,6 +278,7 @@
     <div class="links">
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#certs">Certifications</a>
       <a href="#projects">Projects</a>
       <a href="#offer">Offer</a>
@@ -352,17 +367,31 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="eyebrow">// Background</div>
-        <h2>Experience & Education</h2>
+        <div class="eyebrow">// Work</div>
+        <h2>Experience</h2>
       </div>
     </div>
-    <div class="tl">
+    <div class="tl single">
       <div class="tl-item reveal">
         <div class="when">Mar 2024 — Nov 2024</div>
         <h3>Data Analyst / Power BI Developer</h3>
         <div class="org">Data Optimiser</div>
         <p>Built Power BI apps for healthcare and HR clients, covering data modeling, DAX measures, row-level security and automated refresh.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section id="education" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">// Background</div>
+        <h2>Education</h2>
+      </div>
+    </div>
+    <div class="tl">
       <div class="tl-item reveal">
         <div class="when">Dec 2025</div>
         <h3>MS in Business Analytics</h3>
@@ -380,21 +409,21 @@
 </section>
 
 <!-- ================= CERTIFICATIONS ================= -->
-<section id="certs" class="alt">
+<section id="certs">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <div class="eyebrow">// Credentials</div>
         <h2>Certifications</h2>
       </div>
-      <p>Every certificate links to its official verification page.</p>
+      <p>Each certificate links to its official verification page or certificate.</p>
     </div>
     <div class="cert-grid" id="certGrid"></div>
   </div>
 </section>
 
 <!-- ================= PROJECTS ================= -->
-<section id="projects">
+<section id="projects" class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -408,7 +437,7 @@
 </section>
 
 <!-- ================= WHAT I OFFER ================= -->
-<section id="offer" class="alt">
+<section id="offer">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -501,6 +530,8 @@ const skills = [
    CERTIFICATIONS
    ========================================================== */
 const certs = [
+  { name: "Databricks Fundamentals Accreditation", issuer: "Databricks", note: "New · Dec 2026", top: true,
+    icon: "logos:databricks", mono: "DB", link: "databricks-fundamentals.pdf", linkText: "View certificate ↗" },
   { name: "Microsoft Certified: Power BI Data Analyst Associate", issuer: "Microsoft", note: "Renewed Mar 2026", top: true,
     icon: "logos:microsoft-icon", link: "https://learn.microsoft.com/api/credentials/share/en-us/Zubaer-Kabir/C0EBD5B43099DB78?sharingId=6EF62517D06F62CB" },
   { name: "Google Advanced Data Analytics", issuer: "Google · Coursera", icon: "logos:google-icon",
@@ -708,7 +739,7 @@ document.getElementById("certGrid").innerHTML = certs.map(c => `
       ${c.top ? `<span class="pill">${c.note}</span>` : ""}
       <h3>${c.name}</h3>
       <div class="issuer">${c.issuer}</div>
-      <a href="${c.link}" target="_blank" rel="noopener">Verify credential ↗</a>
+      <a href="${c.link}" target="_blank" rel="noopener">${c.linkText || "Verify credential ↗"}</a>
     </div>
   </div>`).join("");
 
@@ -820,6 +851,34 @@ document.getElementById("yr").textContent = new Date().getFullYear();
   });
   portrait.addEventListener("mouseleave", () => frame.style.transform = "");
 })();
+
+/* ---------- analytics events (only sent when GA_ID is set) ---------- */
+function track(name, params){ try { if (window.GA_ID && GA_ID !== "G-XXXXXXXXXX") gtag("event", name, params || {}); } catch(e) {} }
+// which sections people actually scroll to
+const seen = new Set();
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !seen.has(e.target.id)) { seen.add(e.target.id); track("section_view", { section_name: e.target.id }); }
+}), { rootMargin: "-45% 0px -45% 0px" });   // counts when the section reaches the middle of the screen
+document.querySelectorAll("section[id]").forEach(s => secObs.observe(s));
+// which projects and links people click
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  const card = a.closest(".card"), cert = a.closest(".cert");
+  if (card) {
+    const type = a.classList.contains("live") ? "live" : /github/i.test(a.href) ? "github" : "video";
+    track("project_click", { project_title: card.querySelector("h3").textContent, link_type: type });
+  } else if (cert) {
+    track("cert_verify_click", { cert_name: cert.querySelector("h3").textContent });
+  } else if (a.classList.contains("js-linkedin")) track("contact_click", { method: "linkedin" });
+  else if (a.classList.contains("js-email")) track("contact_click", { method: "email" });
+  else if (/resume\.pdf/.test(a.getAttribute("href") || "")) track("contact_click", { method: "resume" });
+  else if (/github\.com\/zubaerkabir$/.test(a.href)) track("contact_click", { method: "github" });
+});
+// screenshot opened in the gallery
+grid.addEventListener("click", e => { const t = e.target.closest(".thumb.clickable"); if (t) track("screenshot_open", { project_title: sorted[+t.dataset.i].title }); });
+// tagged links like zubaerkabir.com/?ref=amazon
+const ref = new URLSearchParams(location.search).get("ref");
+if (ref) track("ref_visit", { ref_source: ref });
 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
